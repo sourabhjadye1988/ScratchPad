@@ -1,0 +1,2 @@
+CREATE DATABASE [leave_and_license_management]
+GO
