@@ -2,6 +2,7 @@
 
 namespace DataProcessor
 {
+    [IInjectable]
     public interface IPartyDataProcessor
     {
         IEnumerable<Party> GetAllParties();
