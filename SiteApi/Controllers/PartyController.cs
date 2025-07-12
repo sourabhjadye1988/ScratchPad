@@ -5,7 +5,7 @@ using Models;
 namespace SiteApi
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")]
     public class PartyController : ControllerBase
     {
         private readonly IPartyDataProcessor PartyDataProcessor;

@@ -1,0 +1,58 @@
+@page "/Parties/PartyCreateEdit"
+
+@using Models
+@using SiteUI.Shared
+@inject IPartyService PartyService
+@inject NavigationManager NavigationManager
+<PageTitle>Party Create/Edit</PageTitle>  
+@* This component is used for both creating and editing parties. 
+   It will determine if a party is being created or edited based on the presence of a PartyId parameter. *@
+@* The PartyId parameter is optional. If it is provided, the component will load the party details for editing. *@  
+@* If it is not provided, the component will display a form for creating a new party. *@
+<h1>Party Create/Edit</h1>
+
+<div class="party-form">
+
+        <div class="mb-2 col-md-6">
+            <label for="name">First Name</label>
+            <input type="text" id="name" class="form-control" />
+        </div>
+        <div class="mb-2 col-md-6">
+            <label for="name">Last Name</label>
+            <input type="text" id="name" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+</div>
+@code {
+    [Parameter]
+    public int? PartyId { get; set; }
+
+    private Party? party;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (PartyId.HasValue)
+        {
+            party = new Party();
+        }
+        else
+        {
+            party = new Party();
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        @* if (party != null)
+        {
+            if (PartyId.HasValue)
+            {
+                await PartyService.UpdatePartyAsync(party);
+            }
+            else
+            {
+                await PartyService.CreatePartyAsync(party);
+            }
+        } *@
+    }
+}

@@ -1,0 +1,59 @@
+@page "/Parties/PartyList"
+@using Models
+@using SiteUI.Shared
+@inject IPartyService PartyService
+@inject NavigationManager NavigationManager
+<PageTitle>Party List</PageTitle>
+
+<h1>Party List</h1>
+
+@if (parties == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Temp. (C)</th>
+                <th>Temp. (F)</th>
+                <th>Summary</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var party in parties)
+            {
+                <tr>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p>Total parties: @parties.Length</p> 
+    <button class="btn btn-primary" @onclick="OnClick">Create New Party</button>
+}
+
+@code {
+    private Party[]? parties;
+
+    private void OnClick()
+    {
+        
+        NavigationManager.NavigateTo($"Parties/PartyCreateEdit", true, true);
+        
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            parties = await PartyService.GetPartiesAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error fetching parties: {ex.Message}");
+            parties = Array.Empty<Party>();
+        }
+    }
+}
