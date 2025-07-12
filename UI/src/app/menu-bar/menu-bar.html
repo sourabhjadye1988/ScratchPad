@@ -1,9 +1,18 @@
 <mat-toolbar color="primary">
-    <a mat-icon-button href="['/']" aria-label="Home" ><mat-icon>home</mat-icon></a>
-    <span>{{title}}</span>
+    
+    <mat-toolbar-row>
+      <button matButton [matMenuTriggerFor]="animals">
+        <mat-icon>home</mat-icon>
+        <span>Dashboard</span>
+      </button>
+      <button matButton [matMenuTriggerFor]="masterSetup">
+        <mat-icon>settings</mat-icon>
+        <span>Master Setup</span>
+      </button>
+    </mat-toolbar-row>
 </mat-toolbar>
 
-<button matButton [matMenuTriggerFor]="animals">Dashboard</button>
+
 <mat-menu #animals="matMenu">
   <button mat-menu-item [matMenuTriggerFor]="vertebrates">Vertebrates</button>
   <button mat-menu-item [matMenuTriggerFor]="invertebrates">Invertebrates</button>
@@ -50,7 +59,7 @@
   <button mat-menu-item disabled>Velociraptor</button>
 </mat-menu>
 
-<button matButton [matMenuTriggerFor]="masterSetup">Master Setup</button>
+
 
 <mat-menu #masterSetup="matMenu">
   <a mat-menu-item href="/party-master">Party</a>

@@ -3,7 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { MaterialModuleModule } from '../material-module/material-module-module';
+import { MaterialModuleModule } from '../common-module/material-module-module';
 
 @Component({
   selector: 'app-menu-bar',
