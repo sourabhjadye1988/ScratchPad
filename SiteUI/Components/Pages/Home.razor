@@ -1,7 +1,27 @@
 ﻿@page "/"
-
+@using Models
 <PageTitle>Home</PageTitle>
 
 <h1>Hello, world!</h1>
 
 Welcome to your new app.
+<div>
+    CurrentCounterValue in MyFirstComponent is @party.Id
+</div>
+<input type="text" @bind="party.Id" />
+<button @onclick=@UpdateCurrentCounterValue>Update</button>
+
+@code {
+    [Parameter]
+    public int CurrentCounterValue { get; set; }
+
+    Party party = new Party();
+    @* [Parameter]
+    public EventCallback<int> CurrentCounterValueChanged { get; set; } *@
+
+    async Task UpdateCurrentCounterValue()
+    {
+        party.Id++;
+        @* await CurrentCounterValueChanged.InvokeAsync(CurrentCounterValue); *@
+    }
+}

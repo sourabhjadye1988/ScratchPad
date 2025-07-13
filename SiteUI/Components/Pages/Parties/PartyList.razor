@@ -16,34 +16,36 @@ else
     <table class="table">
         <thead>
             <tr>
-                <th>Date</th>
-                <th>Temp. (C)</th>
-                <th>Temp. (F)</th>
-                <th>Summary</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Email</th>
+                <th>Phone(Pri.)</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var party in parties)
             {
                 <tr>
-                    
+                    <td>@party.Name.FullName</td>
+                    <td>Street: @party.Address?.Street, City: @party.Address?.City, State: @party.Address?.State, Zip: @party.Address?.PostalCode</td>
+                    <td>@party.Contact.Email</td>
+                    <td>@party.Contact.PrimaryMobileNumber</td>
+                    <td>
+                        <button class="btn btn-primary" @onclick="() => OnCreateOrEdit(party.Id)">Edit</button>
+                    </td>
                 </tr>
             }
         </tbody>
     </table>
     <p>Total parties: @parties.Length</p> 
-    <button class="btn btn-primary" @onclick="OnClick">Create New Party</button>
+    @* <button class="btn btn-primary" @onclick="OnClick">Create New Party</button> *@
+    <button class="btn btn-primary" @onclick="() => OnCreateOrEdit(0)">Create New Party</button>
 }
 
 @code {
     private Party[]? parties;
 
-    private void OnClick()
-    {
-        
-        NavigationManager.NavigateTo($"Parties/PartyCreateEdit", true, true);
-        
-    }
+    private void OnCreateOrEdit(int partyId)=>NavigationManager.NavigateTo($"Parties/PartyCreateEdit/{partyId}");
     protected override async Task OnInitializedAsync()
     {
         try

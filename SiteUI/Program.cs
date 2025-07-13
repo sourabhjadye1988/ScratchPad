@@ -24,10 +24,10 @@ namespace SiteUI
             // Register application services
             builder.Services.AddScoped(sp=> new HttpClient
             {
-                BaseAddress = new Uri("https://localhost:5148")
+                BaseAddress = new Uri("http://localhost:5148")
             });
             builder.Services.AddHttpClient<IPartyService, PartyService>(client => {
-                client.BaseAddress = new Uri("https://localhost:5148");
+                client.BaseAddress = new Uri("http://localhost:5148");
             });
             var app = builder.Build();
 

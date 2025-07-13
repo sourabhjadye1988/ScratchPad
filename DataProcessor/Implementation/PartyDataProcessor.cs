@@ -15,6 +15,18 @@ namespace DataProcessor
 
         public Party GetPartyById(int id)
         {
+            if (id <= 0)
+            {
+                return new Party
+                {
+                    Id = 0,
+                    Name = new NameDetails(){ FirstName = "First Name", LastName = "Last Name" },
+                    DateOfBirth = DateTime.Today,
+                    Address = new AddressDetails() { Street = "Street", City = "City", State = "State", PostalCode = "PostalCode", Country = "Country" },
+                    Contact = new ContactDetails() { Email = "Email", AlternateMobileNumber = "AlternateMobileNumber", PrimaryMobileNumber = "PrimaryMobileNumber" },
+                    Type = PartyType.Tenent
+                };
+            }
             return parties.FirstOrDefault(p => p.Id == id);
         }
 
