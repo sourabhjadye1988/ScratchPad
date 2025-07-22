@@ -31,7 +31,7 @@ namespace SiteUI.Shared
         {
             var response = await _httpClient.PutAsJsonAsync($"api/Party/{party.Id}", party);
             response.EnsureSuccessStatusCode();
-            return await response.Content.ReadFromJsonAsync<Party>();
+            return party;
         }
 
         public async Task DeletePartyAsync(int id)
