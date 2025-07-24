@@ -1,8 +1,7 @@
 @page "/Parties/PartyCreateEdit/{PartyId?}"
 
 @using Models
-@using SiteUI.Shared
-@inject IPartyService PartyService
+@inject HttpClient httpClient
 @inject NavigationManager NavigationManager
 <PageTitle>Party Create/Edit</PageTitle>  
 <h1>Party Create/Edit</h1>
@@ -36,11 +35,11 @@
     {
         if (int.TryParse(PartyId, out int partyId))
         {
-            party = await PartyService.GetPartyAsync(partyId);
+            party = await httpClient.GetFromJsonAsync<Party>($"api/Party/{partyId}");
         }
         else
         {
-            party = await PartyService.GetPartyAsync(0);
+            party = await httpClient.GetFromJsonAsync<Party>("api/Party/0");
         }
     }
 
@@ -50,12 +49,12 @@
         {
             if (party.Id > 0)
             {
-                await PartyService.UpdatePartyAsync(party);
+                await httpClient.PutAsJsonAsync($"api/Party/{party.Id}", party);
                 NavigationManager.NavigateTo("/Parties/PartyList", true, true);
             }
             else
             {
-                await PartyService.CreatePartyAsync(party);
+                await httpClient.PostAsJsonAsync("api/Party", party);
                 NavigationManager.NavigateTo("/Parties/PartyList", true, true);
             }
         }

@@ -1,7 +1,6 @@
 @page "/Parties/PartyList"
 @using Models
-@using SiteUI.Shared
-@inject IPartyService PartyService
+@inject HttpClient httpClient
 @inject NavigationManager NavigationManager
 <PageTitle>Party List</PageTitle>
 
@@ -13,10 +12,11 @@
 }
 else
 {
-    <table class="table">
+    <div class="container">
+    <table class="table table-responsive table-striped">
         <thead>
             <tr>
-                <th>Name</th>
+                <th>Name(Click To Edit)</th>
                 <th>Address</th>
                 <th>Email</th>
                 <th>Phone(Pri.)</th>
@@ -25,14 +25,11 @@ else
         <tbody>
             @foreach (var party in parties)
             {
-                <tr>
-                    <td>@party.Name.FullName</td>
+                <tr class="table-row">
+                    <td style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(party.Id)">@party.Name.FullName</td>
                     <td>Street: @party.Address?.Street, City: @party.Address?.City, State: @party.Address?.State, Zip: @party.Address?.PostalCode</td>
                     <td>@party.Contact.Email</td>
                     <td>@party.Contact.PrimaryMobileNumber</td>
-                    <td>
-                        <button class="btn btn-primary" @onclick="() => OnCreateOrEdit(party.Id)">Edit</button>
-                    </td>
                 </tr>
             }
         </tbody>
@@ -40,6 +37,7 @@ else
     <p>Total parties: @parties.Length</p> 
     @* <button class="btn btn-primary" @onclick="OnClick">Create New Party</button> *@
     <button class="btn btn-primary" @onclick="() => OnCreateOrEdit(0)">Create New Party</button>
+    </div>
 }
 
 @code {
@@ -50,7 +48,7 @@ else
     {
         try
         {
-            parties = await PartyService.GetPartiesAsync();
+            parties = await httpClient.GetFromJsonAsync<Party[]>("api/Party");
         }
         catch (Exception ex)
         {

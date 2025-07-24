@@ -1,7 +1,6 @@
 using SiteUI.Components;
 using Utility;
 using Models;
-using SiteUI.Shared;
 
 namespace SiteUI
 {
@@ -22,12 +21,9 @@ namespace SiteUI
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
             // Register application services
-            builder.Services.AddScoped(sp=> new HttpClient
+            builder.Services.AddScoped(sp => new HttpClient
             {
-                BaseAddress = new Uri("http://localhost:5148")
-            });
-            builder.Services.AddHttpClient<IPartyService, PartyService>(client => {
-                client.BaseAddress = new Uri("http://localhost:5148");
+                BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"])
             });
             var app = builder.Build();
 
