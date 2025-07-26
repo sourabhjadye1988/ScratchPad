@@ -3,14 +3,14 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace DataProcessor
 {
-    [Injectable("PartyDataProcessor",[EnvironmentType.Development],ServiceLifetime.Singleton)]
+    [Injectable("PartyDataProcessor",[EnvironmentType.Development,EnvironmentType.Staging],ServiceLifetime.Singleton)]
     public class PartyDataProcessorDev : IPartyDataProcessor
     {
         private readonly List<Party> parties = new List<Party>();
 
-        public IEnumerable<Party> GetAllParties()
+        public Task<IEnumerable<Party>> GetAllParties()
         {
-            return parties;
+            return Task.FromResult<IEnumerable<Party>>(parties);
         }
 
         public Party GetPartyById(int id)

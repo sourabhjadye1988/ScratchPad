@@ -5,7 +5,7 @@ namespace DataProcessor
     [IInjectable]
     public interface IPartyDataProcessor
     {
-        IEnumerable<Party> GetAllParties();
+        Task<IEnumerable<Party>> GetAllParties();
         Party GetPartyById(int id);
         void CreateParty(Party party);
         void UpdateParty(Party party);

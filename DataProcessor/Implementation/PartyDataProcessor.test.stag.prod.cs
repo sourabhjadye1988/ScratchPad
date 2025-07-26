@@ -1,16 +1,22 @@
 using Models;
 using Microsoft.Extensions.DependencyInjection;
-
+using Utility;
 namespace DataProcessor
 {
-    [Injectable("PartyDataProcessor",[EnvironmentType.Testing,EnvironmentType.Staging,EnvironmentType.Production],ServiceLifetime.Singleton)]
+    [Injectable("PartyDataProcessor",[EnvironmentType.Development,EnvironmentType.Testing,EnvironmentType.Production],ServiceLifetime.Singleton)]
     public class PartyDataProcessor : IPartyDataProcessor
     {
+        private readonly ISQLHelper _sqlHelper;
         private readonly List<Party> parties = new List<Party>();
 
-        public IEnumerable<Party> GetAllParties()
+        public PartyDataProcessor(ISQLHelper sqlHelper)
         {
-            return parties;
+            _sqlHelper = sqlHelper;
+        }
+
+        public async Task<IEnumerable<Party>> GetAllParties()
+        {
+            return await _sqlHelper.GetSingleTableAsync<Party>("dbo.GetAllParties");
         }
 
         public Party GetPartyById(int id)

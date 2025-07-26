@@ -8,6 +8,5 @@ namespace Models
         public AddressDetails Address { get; set; }
         public ContactDetails Contact { get; set; }
         public PartyType Type { get; set; }
-
     }
 }

@@ -6,10 +6,10 @@ namespace Models
         public string LastName { get; set; }
         public string FullName => $"{FirstName} {LastName}";
 
-        public NameDetails()
-        {
-            FirstName = string.Empty;
-            LastName = string.Empty;
-        }
+        // public NameDetails()
+        // {
+        //     FirstName = string.Empty;
+        //     LastName = string.Empty;
+        // }
     }
 }
