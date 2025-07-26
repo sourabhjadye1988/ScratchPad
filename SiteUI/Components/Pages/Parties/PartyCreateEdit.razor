@@ -7,18 +7,66 @@
 <h1>Party Create/Edit</h1>
 
 <div class="container">
+    Name : @party.Name.FullName
     <div class="row">
-            <div class="mb-2 col-md-2">
-                <label>First Name</label>
-                    <input type="text" class="form-control" @bind="party.Name.FirstName" @bind:event="oninput" />
-            </div>
-            <div class="mb-2 col-md-2">
-                <label>Last Name</label>
-                    <input type="text" class="form-control" @bind="party.Name.LastName" @bind:event="oninput" />
-            </div>
+        <div class="mb-2 col-md-6">
+            @* <label>First Name</label> *@
+            <input type="text" class="form-control" @bind="party.Name.FirstName" @bind:event="oninput" />
         </div>
-        <p>@party.Name.FullName</p>
-        <button class="btn btn-primary" @onclick=HandleValidSubmit>Save</button>
+        <div class="mb-2 col-md-6">
+            @* <label>Last Name</label> *@
+            <input type="text" class="form-control" @bind="party.Name.LastName" @bind:event="oninput" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="mb-2 col-md-12">
+            <label>Street / Address Line1</label>
+            <input type="text" class="form-control" @bind="party.Address.Street" @bind:event="oninput" />
+        </div>
+        <div class="mb-2 col-md-3">
+            @* <label>City</label> *@
+            <input type="text" class="form-control" @bind="party.Address.City" @bind:event="oninput" />
+        </div>
+        <div class="mb-2 col-md-3">
+            @* <label>State</label> *@
+            <input type="text" class="form-control" @bind="party.Address.State" @bind:event="oninput" />
+        </div>
+        <div class="mb-2 col-md-3">
+            <input type="text" class="form-control" @bind="party.Address.PostalCode" @bind:event="oninput" />
+        </div>
+        <div class="mb-2 col-md-3">
+            @* <label>Country</label> *@
+            <input type="text" class="form-control" @bind="party.Address.Country" @bind:event="oninput" />
+        </div>
+        
+    </div>
+    <div class="row">
+        <div class="mb-2 col-md-4">
+            <label>Contact Information</label>
+            <input type="text" class="form-control" @bind="party.Contact.PrimaryMobileNumber" @bind:event="oninput" />
+        </div>
+        <div class="mb-2 col-md-4">
+            <label></label>
+            <input type="email" class="form-control" @bind="party.Contact.AlternateMobileNumber" @bind:event="oninput" />
+        </div>
+        <div class="mb-2 col-md-4">
+            <label></label>
+            <input type="email" class="form-control" @bind="party.Contact.Email" @bind:event="oninput" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="mb-2 col-md-2">
+            <label>Party Type</label>
+            <select class="form-select" @bind="party.Type" @bind:event="onchange">
+                <option value="">Select Party Type</option>
+                <option value="Owner">Owner</option>
+                <option value="AgentOrBroker">Agent Or Broker</option>
+                <option value="Tenent">Tenent</option>
+            </select>
+        </div>
+    </div>
+    <button class="btn btn-primary" @onclick=HandleValidSubmit>Save</button>
+    <button class="btn" @onclick="Cancel">Cancel</button>
 </div>
 @code {
     [Parameter]
@@ -42,7 +90,7 @@
             party = await httpClient.GetFromJsonAsync<Party>("api/Party/0");
         }
     }
-
+    private async Task Cancel() => NavigationManager.NavigateTo("/Parties/PartyList", true, true);
     private async Task HandleValidSubmit()
     {
         if (party != null)

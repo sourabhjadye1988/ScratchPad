@@ -1,0 +1,2 @@
+Run Below command in any Site(API/UI) Project and then upload zip to MosterASP.NET site.
+dotnet publish -c Release --self-contained false /p:EnvironmentName=Production

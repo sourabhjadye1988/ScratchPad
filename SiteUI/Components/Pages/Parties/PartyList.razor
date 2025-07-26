@@ -18,8 +18,9 @@ else
             <tr>
                 <th>Name(Click To Edit)</th>
                 <th>Address</th>
-                <th>Email</th>
+                <th>Type</th>
                 <th>Phone(Pri.)</th>
+                <th>Email</th>
             </tr>
         </thead>
         <tbody>
@@ -27,9 +28,10 @@ else
             {
                 <tr class="table-row">
                     <td style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(party.Id)">@party.Name.FullName</td>
-                    <td>Street: @party.Address?.Street, City: @party.Address?.City, State: @party.Address?.State, Zip: @party.Address?.PostalCode</td>
-                    <td>@party.Contact.Email</td>
+                    <td>@party.Address?.Street</td>
+                    <td>@party.Type</td>
                     <td>@party.Contact.PrimaryMobileNumber</td>
+                    <td>@party.Contact.Email</td>
                 </tr>
             }
         </tbody>

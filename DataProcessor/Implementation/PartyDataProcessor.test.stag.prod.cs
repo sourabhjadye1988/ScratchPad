@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace DataProcessor
 {
-    [Injectable("PartyDataProcessor",[EnvironmentType.Development,EnvironmentType.Production],ServiceLifetime.Singleton)]
+    [Injectable("PartyDataProcessor",[EnvironmentType.Testing,EnvironmentType.Staging,EnvironmentType.Production],ServiceLifetime.Singleton)]
     public class PartyDataProcessor : IPartyDataProcessor
     {
         private readonly List<Party> parties = new List<Party>();
