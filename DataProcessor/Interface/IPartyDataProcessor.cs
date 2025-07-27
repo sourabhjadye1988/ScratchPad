@@ -6,9 +6,9 @@ namespace DataProcessor
     public interface IPartyDataProcessor
     {
         Task<IEnumerable<Party>> GetAllParties();
-        Party GetPartyById(int id);
-        void CreateParty(Party party);
-        void UpdateParty(Party party);
-        void DeleteParty(int id);
+        Task<Party> GetPartyById(int id);
+        Task<Party> CreateParty(Party party);
+        Task<bool> UpdateParty(Party party);
+        Task<bool> DeleteParty(int id);
     }
 }

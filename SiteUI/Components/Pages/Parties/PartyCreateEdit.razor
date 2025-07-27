@@ -7,54 +7,54 @@
 <h1>Party Create/Edit</h1>
 
 <div class="container">
-    Name : @party.Name.FullName
-    <div class="row">
+    Name : @party.FullName
+    <div class="input-group mb-3">
         <div class="mb-2 col-md-6">
             @* <label>First Name</label> *@
-            <input type="text" class="form-control" @bind="party.Name.FirstName" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.FirstName" @bind:event="oninput" />
         </div>
         <div class="mb-2 col-md-6">
             @* <label>Last Name</label> *@
-            <input type="text" class="form-control" @bind="party.Name.LastName" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.LastName" @bind:event="oninput" />
         </div>
     </div>
-    <div class="row">
+    <div class="input-group mb-3">
         <div class="mb-2 col-md-12">
             <label>Street / Address Line1</label>
-            <input type="text" class="form-control" @bind="party.Address.Street" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.Street" @bind:event="oninput" />
         </div>
         <div class="mb-2 col-md-3">
             @* <label>City</label> *@
-            <input type="text" class="form-control" @bind="party.Address.City" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.City" @bind:event="oninput" />
         </div>
         <div class="mb-2 col-md-3">
             @* <label>State</label> *@
-            <input type="text" class="form-control" @bind="party.Address.State" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.State" @bind:event="oninput" />
         </div>
         <div class="mb-2 col-md-3">
-            <input type="text" class="form-control" @bind="party.Address.PostalCode" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.PostalCode" @bind:event="oninput" />
         </div>
         <div class="mb-2 col-md-3">
             @* <label>Country</label> *@
-            <input type="text" class="form-control" @bind="party.Address.Country" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.Country" @bind:event="oninput" />
         </div>
         
     </div>
-    <div class="row">
+    <div class="input-group mb-3">
         <div class="mb-2 col-md-4">
             <label>Contact Information</label>
-            <input type="text" class="form-control" @bind="party.Contact.PrimaryMobileNumber" @bind:event="oninput" />
+            <input type="text" class="form-control" @bind="party.PrimaryMobileNumber" @bind:event="oninput" />
         </div>
         <div class="mb-2 col-md-4">
             <label></label>
-            <input type="email" class="form-control" @bind="party.Contact.AlternateMobileNumber" @bind:event="oninput" />
+            <input type="email" class="form-control" @bind="party.AlternateMobileNumber" @bind:event="oninput" />
         </div>
         <div class="mb-2 col-md-4">
             <label></label>
-            <input type="email" class="form-control" @bind="party.Contact.Email" @bind:event="oninput" />
+            <input type="email" class="form-control" @bind="party.Email" @bind:event="oninput" />
         </div>
     </div>
-    <div class="row">
+    <div class="input-group mb-3">
         <div class="mb-2 col-md-2">
             <label>Party Type</label>
             <select class="form-select" @bind="party.Type" @bind:event="onchange">
@@ -72,12 +72,7 @@
     [Parameter]
     public string? PartyId { get; set; }
     
-    public Party party { get; set; } = new Party
-    {
-        Name = new NameDetails(),
-        Address = new AddressDetails(),
-        Contact = new ContactDetails()
-    };
+    public Party party { get; set; } = new Party();
 
     protected override async Task OnInitializedAsync()
     {

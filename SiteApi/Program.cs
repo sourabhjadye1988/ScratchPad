@@ -40,11 +40,7 @@ namespace SiteApi
             }
 
             app.UseHttpsRedirection();
-
-            var summaries = new[]
-            {
-                "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-            };
+            
             // Generic method to map GET endpoints
             void MapGenericGet<T>(WebApplication app, string route, Func<T[]> getData, string name)
             {
@@ -53,17 +49,7 @@ namespace SiteApi
                 .WithOpenApi();
             }
             
-            //app.MapGet("/weatherforecast", () =>
-            //    Enumerable.Range(1, 5).Select(index =>
-            //        new WeatherForecast
-            //        (
-            //            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            //            Random.Shared.Next(-20, 55),
-            //            summaries[Random.Shared.Next(summaries.Length)]
-            //        ))
-            //        .ToArray())
-            //    .WithName("GetWeatherForecast")
-            //    .WithOpenApi();
+            // Map the GET endpoints for Party
             app.UseSwaggerUI();
             app.MapControllers();
             app.Run();

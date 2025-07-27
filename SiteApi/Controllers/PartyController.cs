@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using DataProcessor;
 using Microsoft.AspNetCore.Mvc;
 using Models;
@@ -22,9 +23,9 @@ namespace SiteApi
         }
 
         [HttpGet("{id}")]
-        public ActionResult<Party> Get(int id)
+        public async Task<ActionResult<Party>> Get(int id)
         {
-            var party = PartyDataProcessor.GetPartyById(id);
+            var party = await PartyDataProcessor.GetPartyById(id);
             if (party == null)
             {
                 return NotFound();
@@ -32,21 +33,33 @@ namespace SiteApi
             return Ok(party);
         }
         [HttpPost]
-        public ActionResult Post([FromBody] Party party)
+        public async Task<ActionResult> Post([FromBody] Party party)
         {
-            PartyDataProcessor.CreateParty(party);
+            await PartyDataProcessor.CreateParty(party);
             return CreatedAtAction(nameof(Get), new { id = party.Id }, party);
         }
         [HttpPut("{id}")]
-        public ActionResult Put(int id, [FromBody] Party party)
+        public async Task<ActionResult> Put(int id, [FromBody] Party party)
         {
-            var existingParty = PartyDataProcessor.GetPartyById(id);
+            var existingParty = await PartyDataProcessor.GetPartyById(id);
             if (existingParty == null)
             {
                 return NotFound();
             }
             party.Id = id; // Ensure the ID is set for the update
-            PartyDataProcessor.UpdateParty(party);
+            await PartyDataProcessor.UpdateParty(party);
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> Delete(int id)
+        {
+            var existingParty = await PartyDataProcessor.GetPartyById(id);
+            if (existingParty == null)
+            {
+                return NotFound();
+            }
+            await PartyDataProcessor.DeleteParty(id);
             return NoContent();
         }
     }

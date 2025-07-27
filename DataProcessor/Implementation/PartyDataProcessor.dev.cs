@@ -13,49 +13,58 @@ namespace DataProcessor
             return Task.FromResult<IEnumerable<Party>>(parties);
         }
 
-        public Party GetPartyById(int id)
+        public Task<Party> GetPartyById(int id)
         {
             if (id <= 0)
             {
-                return new Party
+                return Task.FromResult(new Party
                 {
                     Id = 0,
-                    Name = new NameDetails(){ FirstName = "First Name", LastName = "Last Name" },
+                    FirstName = "First Name",
+                    LastName = "Last Name" ,
                     DateOfBirth = DateTime.Today,
-                    Address = new AddressDetails() { Street = "Street", City = "City", State = "State", PostalCode = "PostalCode", Country = "Country" },
-                    Contact = new ContactDetails() { Email = "Email", AlternateMobileNumber = "AlternateMobileNumber", PrimaryMobileNumber = "PrimaryMobileNumber" },
+                    StreetAddress = "Street",
+                    City = "City",
+                    State = "State",
+                    PostalCode = "PostalCode",
+                    Country = "Country" ,
+                    Email = "Email",
+                    AlternateMobileNumber = "AlternateMobileNumber",
+                    PrimaryMobileNumber = "PrimaryMobileNumber",
                     Type = PartyType.Tenent
-                };
+                });
             }
-            return parties.FirstOrDefault(p => p.Id == id);
+            return Task.FromResult(parties.FirstOrDefault(p => p.Id == id));
         }
 
-        public void CreateParty(Party party)
+        public Task<Party> CreateParty(Party party)
         {
             party.Id = parties.Count > 0 ? parties.Max(p => p.Id) + 1 : 1;
             parties.Add(party);
+            return Task.FromResult(party);
         }
 
-        public void UpdateParty(Party party)
+        public async Task<bool> UpdateParty(Party party)
         {
-            var existingParty = GetPartyById(party.Id);
+            var existingParty = await GetPartyById(party.Id);
             if (existingParty != null)
             {
-                existingParty.Name = party.Name;
+                existingParty.FirstName = party.FirstName;
+                existingParty.LastName = party.LastName;
                 existingParty.DateOfBirth = party.DateOfBirth;
-                existingParty.Address = party.Address;
-                existingParty.Contact = party.Contact;
                 existingParty.Type = party.Type;
             }
+            return existingParty != null;
         }
 
-        public void DeleteParty(int id)
+        public async Task<bool> DeleteParty(int id)
         {
-            var party = GetPartyById(id);
+            var party = await GetPartyById(id);
             if (party != null)
             {
                 parties.Remove(party);
             }
+            return party != null;
         }
     }
 }

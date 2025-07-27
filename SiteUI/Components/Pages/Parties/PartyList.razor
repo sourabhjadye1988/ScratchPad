@@ -27,11 +27,11 @@ else
             @foreach (var party in parties)
             {
                 <tr class="table-row">
-                    <td style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(party.Id)">@party.Name.FullName</td>
-                    <td>@party.Address?.Street</td>
+                    <td style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(party.Id)">@party.FullName</td>
+                    <td>@party?.Street</td>
                     <td>@party.Type</td>
-                    <td>@party.Contact.PrimaryMobileNumber</td>
-                    <td>@party.Contact.Email</td>
+                    <td>@party.PrimaryMobileNumber</td>
+                    <td>@party.Email</td>
                 </tr>
             }
         </tbody>

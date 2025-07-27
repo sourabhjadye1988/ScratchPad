@@ -26,7 +26,21 @@ namespace Utility
 
         public async Task<T> GetSingleAsync<T>(string procedureName, object parameters = null)
         {
-            return await _dbConnection.QueryFirstOrDefaultAsync<T>(procedureName, parameters, commandType: CommandType.StoredProcedure);
+            var result = await _dbConnection.QueryAsync<T>(procedureName, parameters, commandType: CommandType.StoredProcedure);
+            return result.FirstOrDefault();
+        }
+
+        public async Task<bool> ExecuteAsync(string procedureName, object parameters = null)
+        {
+            var affectedRows = await _dbConnection.ExecuteAsync(procedureName, parameters, commandType: CommandType.StoredProcedure);
+            return affectedRows > 0;
+        }
+        public async Task<IEnumerable<T>> GetMultipleTableAsync<T>(string procedureName, object parameters = null)
+        {
+            using (var multi = await _dbConnection.QueryMultipleAsync(procedureName, parameters, commandType: CommandType.StoredProcedure))
+            {
+                return await multi.ReadAsync<T>();
+            }
         }
     }
 }
