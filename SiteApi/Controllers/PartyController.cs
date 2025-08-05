@@ -37,7 +37,7 @@ namespace SiteApi
             return Ok(party);
         }
         [HttpPost]
-        public async Task<ActionResult> Post([FromBody] Party party)
+        public async Task<ActionResult<Party>> Post([FromBody] Party party)
         {
             await PartyDataProcessor.CreateParty(party);
             return CreatedAtAction(nameof(Get), new { id = party.Id }, party);

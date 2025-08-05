@@ -14,7 +14,7 @@ namespace SiteApi
             {
                 "Development" => EnvironmentType.Development,
                 "Testing" => EnvironmentType.Testing,
-                "Staging" => EnvironmentType.Staging,
+                "Mocking" => EnvironmentType.Mocking,
                 "Production" => EnvironmentType.Production,
                 _ => EnvironmentType.Development // Default to Development if not recognized
             };
@@ -22,6 +22,15 @@ namespace SiteApi
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
 
 
 
@@ -33,11 +42,11 @@ namespace SiteApi
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
+            // if (app.Environment.IsDevelopment())
+            // {
                 app.UseSwagger();
                 app.UseSwaggerUI();
-            }
+            //}
 
             app.UseHttpsRedirection();
             
@@ -48,7 +57,8 @@ namespace SiteApi
                 .WithName(name)
                 .WithOpenApi();
             }
-            
+            app.UseCors("AllowAll");
+
             // Map the GET endpoints for Party
             app.UseSwaggerUI();
             app.MapControllers();
