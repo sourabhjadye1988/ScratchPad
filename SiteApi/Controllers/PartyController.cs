@@ -25,6 +25,10 @@ namespace SiteApi
         [HttpGet("{id}")]
         public async Task<ActionResult<Party>> Get(int id)
         {
+            if(id == 0)
+            {
+                return Ok(new Party());
+            }
             var party = await PartyDataProcessor.GetPartyById(id);
             if (party == null)
             {
