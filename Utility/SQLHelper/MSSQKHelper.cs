@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 namespace Utility
 {
-    [Injectable("MSSQLHelper", [EnvironmentType.Development, EnvironmentType.Testing, EnvironmentType.Staging, EnvironmentType.Production], ServiceLifetime.Singleton)]
+    [Injectable("MSSQLHelper", [EnvironmentType.Development, EnvironmentType.Testing, EnvironmentType.Production], ServiceLifetime.Singleton)]
     public class MSSQLHelper : ISQLHelper
     {
         private readonly SqlConnection _dbConnection;

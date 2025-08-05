@@ -7,7 +7,7 @@ using Utility;
 
 namespace DataProcessor
 {
-    [Injectable("AssetDataProcessor", [EnvironmentType.Development, EnvironmentType.Staging], ServiceLifetime.Singleton)]
+    [Injectable("AssetDataProcessor", [EnvironmentType.Development, EnvironmentType.Testing, EnvironmentType.Production], ServiceLifetime.Singleton)]
     public class AssetDataProcessor : IAssetDataProcessor
     {
         private readonly ISQLHelper _sqlHelper;

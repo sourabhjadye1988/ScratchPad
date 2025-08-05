@@ -3,8 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace DataProcessor
 {
-    [Injectable("PartyDataProcessor",[EnvironmentType.Staging],ServiceLifetime.Singleton)]
-    public class PartyDataProcessorDev : IPartyDataProcessor
+    [Injectable("PartyDataProcessor",[EnvironmentType.Mocking],ServiceLifetime.Singleton)]
+    public class MockPartyDataProcessor : IPartyDataProcessor
     {
         private readonly List<Party> parties = new List<Party>();
 
@@ -31,7 +31,7 @@ namespace DataProcessor
                     Email = "Email",
                     AlternateMobileNumber = "AlternateMobileNumber",
                     PrimaryMobileNumber = "PrimaryMobileNumber",
-                    Type = PartyType.Tenent
+                    //Type = PartyType.Tenent
                 });
             }
             return Task.FromResult(parties.FirstOrDefault(p => p.Id == id));
@@ -52,7 +52,15 @@ namespace DataProcessor
                 existingParty.FirstName = party.FirstName;
                 existingParty.LastName = party.LastName;
                 existingParty.DateOfBirth = party.DateOfBirth;
-                existingParty.Type = party.Type;
+                existingParty.StreetAddress = party.StreetAddress;
+                existingParty.City = party.City;
+                existingParty.State = party.State;
+                existingParty.PostalCode = party.PostalCode;
+                existingParty.Country = party.Country;
+                existingParty.Email = party.Email;
+                existingParty.AlternateMobileNumber = party.AlternateMobileNumber;
+                existingParty.PrimaryMobileNumber = party.PrimaryMobileNumber;
+                //existingParty.Type = party.Type;
             }
             return existingParty != null;
         }

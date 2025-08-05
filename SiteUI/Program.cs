@@ -13,7 +13,7 @@ namespace SiteUI
             {
                 "Development" => EnvironmentType.Development,
                 "Testing" => EnvironmentType.Testing,
-                "Staging" => EnvironmentType.Staging,
+                "Mocking" => EnvironmentType.Mocking,
                 "Production" => EnvironmentType.Production,
                 _ => EnvironmentType.Development // Default to Development if not recognized
             };

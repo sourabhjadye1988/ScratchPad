@@ -4,7 +4,7 @@
     {
         Development,
         Testing,
-        Staging,
+        Mocking,
         Production
     }    
 }
