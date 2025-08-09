@@ -1,0 +1,57 @@
+@page "/Asset/Assets"
+@using Models
+@inject HttpClient httpClient
+@inject NavigationManager NavigationManager
+<PageTitle>Assets</PageTitle>
+
+<h1>Asset List</h1>
+
+@if (assets == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="container">
+    <table class="table table-responsive table-striped">
+        <thead>
+            <tr>
+                <th>Name(<span style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(0)">New</span>)</th>
+                <th>Type</th>
+                <th>Acquisition/Aquired Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var asset in assets)
+            {
+                <tr class="table-row">
+                    <td style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(asset.Id)">@asset.Name</td>
+                    <td>@asset?.Type</td>
+                    <td>@asset.AcquisitionDate</td>
+                    <td>@asset.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p>Total Assets: @assets.Length</p> 
+    </div>
+}
+
+@code {
+    private Asset[]? assets;
+
+    private void OnCreateOrEdit(int id)=>NavigationManager.NavigateTo($"Asset/CreateEdit/{id}");
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            assets = await httpClient.GetFromJsonAsync<Asset[]>("api/Asset");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error fetching assets: {ex.Message}");
+            assets = Array.Empty<Asset>();
+        }
+    }
+}

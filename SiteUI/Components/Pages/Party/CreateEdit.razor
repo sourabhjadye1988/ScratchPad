@@ -1,4 +1,4 @@
-@page "/Parties/PartyCreateEdit/{PartyId?}"
+@page "/Party/CreateEdit/{PartyId?}"
 
 @using Models
 @inject HttpClient httpClient
@@ -99,7 +99,7 @@
             party = await httpClient.GetFromJsonAsync<Party>("api/Party/0");
         }
     }
-    private async Task Cancel() => NavigationManager.NavigateTo("/Parties/PartyList", true, true);
+    private async Task Cancel() => NavigationManager.NavigateTo("/Party/Parties", true, true);
     private async Task HandleValidSubmit()
     {
         if (party != null)
@@ -107,12 +107,12 @@
             if (party.Id > 0)
             {
                 await httpClient.PutAsJsonAsync($"api/Party/{party.Id}", party);
-                NavigationManager.NavigateTo("/Parties/PartyList", true, true);
+                NavigationManager.NavigateTo("/Party/Parties", true, true);
             }
             else
             {
                 await httpClient.PostAsJsonAsync("api/Party", party);
-                NavigationManager.NavigateTo("/Parties/PartyList", true, true);
+                NavigationManager.NavigateTo("/Party/Parties", true, true);
             }
         }
     }
