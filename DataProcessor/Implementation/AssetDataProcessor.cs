@@ -23,7 +23,7 @@ namespace DataProcessor
 
         public async Task<Asset> GetAssetById(int id)
         {
-            return await _sqlHelper.GetSingleAsync<Asset>("Asset.GetById", new { Id = id });
+            return await _sqlHelper.GetSingleAsync<Asset>("Asset.GetByFilter", new { Id = id });
         }
 
         public async Task<Asset> CreateAsset(Asset asset)
@@ -34,7 +34,7 @@ namespace DataProcessor
 
         public async Task<bool> UpdateAsset(Asset asset)
         {
-            return await _sqlHelper.ExecuteAsync("Asset.Update", new { Asset = JsonSerializer.Serialize(asset) });
+            return await _sqlHelper.ExecuteAsync("Asset.Upsert", new { Asset = JsonSerializer.Serialize(asset) });
         }
 
         public async Task<bool> DeleteAsset(int id)

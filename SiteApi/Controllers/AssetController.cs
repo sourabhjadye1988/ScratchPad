@@ -24,6 +24,10 @@ namespace SiteApi
         [HttpGet("{id}")]
         public async Task<ActionResult> GetAssetById(int id)
         {
+            if(id == 0)
+            {
+                return Ok(new Asset());
+            }
             var asset = await _assetService.GetAssetById(id);
             if (asset == null)
             {

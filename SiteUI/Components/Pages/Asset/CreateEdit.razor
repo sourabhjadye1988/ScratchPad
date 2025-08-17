@@ -1,0 +1,80 @@
+@page "/Asset/CreateEdit/{AssetId?}"
+@using Models
+@inject HttpClient httpClient
+@inject NavigationManager NavigationManager
+<PageTitle>Assets Create/Edit</PageTitle>
+<h1>Assets Create/Edit</h1>
+<div class="panel panel-default">
+    <div class="panel-heading">Asset Information</div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="mb-2 col-md-6">
+                <input type="text" class="form-control" placeholder="Asset Name" @bind="asset.Name" @bind:event="oninput" />
+            </div>
+            <div class="mb-2 col-md-6">
+                <select class="form-select" @bind="asset.Type" @bind:event="onchange">
+                    <option value="">Select Asset Type</option>
+                    @foreach(var pt in assetTypes){
+                        <option value="@pt.Value">@pt.Label</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="mb-2 col-md-12">
+            <label>Description</label>
+            <textarea class="form-control" placeholder="Description" @bind="asset.Description" @bind:event="oninput"></textarea>
+        </div>
+        <div class="mb-2 col-md-6">
+            <label>Value</label>
+            <input type="number" class="form-control" placeholder="Value" @bind="asset.Valuation" @bind:event="oninput" />
+        </div>
+        <div class="mb-2 col-md-6">
+            <label>Acquisition Date</label>
+            <input type="date" class="form-control" @bind="asset.AcquisitionDate" @bind:event="oninput" />  
+        </div>
+    </div>
+    <div class="row">
+        <div class="mb-2 col-md-12">
+            <button class="btn btn-primary" @onclick="SaveAsset">Save</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public string? AssetId { get; set; }
+    private Asset asset = new Asset();
+    private IEnumerable<LookupItem> assetTypes { get; set; } = Enumerable.Empty<LookupItem>();
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Load asset data if needed, e.g., for editing
+        try{
+            var id = NavigationManager.ToBaseRelativePath(NavigationManager.Uri).Split('/').LastOrDefault();
+            if (int.TryParse(id, out int assetId) && assetId > 0)
+            {
+                asset = await httpClient.GetFromJsonAsync<Asset>($"api/asset/{assetId}");
+            }
+            assetTypes = await httpClient.GetFromJsonAsync<IEnumerable<LookupItem>>($"api/Common/lookup/AssetType");
+        }catch(Exception ex)
+        {
+            Console.WriteLine(ex);
+        }
+    }
+
+    private async Task SaveAsset()
+    {
+        if (asset.Id == 0)
+        {
+            await httpClient.PostAsJsonAsync("api/asset", asset);
+        }
+        else
+        {
+            await httpClient.PutAsJsonAsync($"api/asset/{asset.Id}", asset);
+        }
+        NavigationManager.NavigateTo("/Asset/Assets");
+    }
+}

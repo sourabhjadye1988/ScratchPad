@@ -9,7 +9,7 @@ namespace Models
         public string? LastName { get; set; }
         public string? FullName => $"{FirstName} {LastName}";        
         public DateTime? DateOfBirth { get; set; }
-        public GenderType? Gender { get; set; }
+        public int? Gender { get; set; }
         #endregion
         
         #region Address Details
@@ -31,6 +31,6 @@ namespace Models
         public string? PermanentAccountNumber { get; set; }
         public string? DriverLicenseNumber { get; set; }
         #endregion
-        public PartyType? Type { get; set; }
+        public int? Type { get; set; }
     }
 }

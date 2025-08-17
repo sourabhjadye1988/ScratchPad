@@ -7,7 +7,7 @@
 <h1>Party Create/Edit</h1>
 
 @* <div class="container"> *@
-    <div class="border panel panel-default">
+    <div class="panel panel-default">
         <div class="panel-heading">Personal Information</div>
         <div class="panel-body">
             <div class="row">
@@ -73,9 +73,9 @@
             <label>Party Type</label>
             <select class="form-select" @bind="party.Type" @bind:event="onchange">
                 <option value="">Select Party Type</option>
-                <option value="Owner">Owner</option>
-                <option value="AgentOrBroker">Agent Or Broker</option>
-                <option value="Tenent">Tenent</option>
+                @foreach(var pt in partyTypes){
+                    <option value="@pt.Value">@pt.Label</option>
+                }
             </select>
         </div>
     </div>
@@ -85,19 +85,23 @@
 @code {
     [Parameter]
     public string? PartyId { get; set; }
-    
-    public Party party { get; set; } = new Party();
+    private IEnumerable<LookupItem> partyTypes { get; set; } = Enumerable.Empty<LookupItem>();
+    private Party party { get; set; } = new Party();
 
     protected override async Task OnInitializedAsync()
     {
-        if (int.TryParse(PartyId, out int partyId) && partyId > 0)
-        {
+        try{
+            int.TryParse(PartyId, out int partyId);
             party = await httpClient.GetFromJsonAsync<Party>($"api/Party/{partyId}");
+            if (party == null)
+            {
+                party = new Party();
+            }
+            partyTypes = await httpClient.GetFromJsonAsync<IEnumerable<LookupItem>>($"api/Common/lookup/PartyType");
+        }catch(Exception ex){
+            Console.WriteLine(ex);
         }
-        else
-        {
-            party = await httpClient.GetFromJsonAsync<Party>("api/Party/0");
-        }
+        
     }
     private async Task Cancel() => NavigationManager.NavigateTo("/Party/Parties", true, true);
     private async Task HandleValidSubmit()
