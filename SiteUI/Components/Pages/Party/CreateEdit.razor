@@ -73,8 +73,12 @@
             <label>Party Type</label>
             <select class="form-select" @bind="party.Type" @bind:event="onchange">
                 <option value="">Select Party Type</option>
-                @foreach(var pt in partyTypes){
-                    <option value="@pt.Value">@pt.Label</option>
+                @if(partyTypes != null && partyTypes.Any())
+                {
+                    @foreach(var pt in partyTypes)
+                    {
+                        <option value="@pt.Value">@pt.Label</option>
+                    }
                 }
             </select>
         </div>
@@ -92,12 +96,10 @@
     {
         try{
             int.TryParse(PartyId, out int partyId);
-            party = await httpClient.GetFromJsonAsync<Party>($"api/Party/{partyId}");
-            if (party == null)
-            {
-                party = new Party();
-            }
-            partyTypes = await httpClient.GetFromJsonAsync<IEnumerable<LookupItem>>($"api/Common/lookup/PartyType");
+            var p = await httpClient.GetFromJsonAsync<Party>($"api/Party/{partyId}");
+            party = p ?? new Party();
+            var pt = await httpClient.GetFromJsonAsync<IEnumerable<LookupItem>>($"api/Common/lookup/PartyType");
+            partyTypes = pt ?? Enumerable.Empty<LookupItem>();
         }catch(Exception ex){
             Console.WriteLine(ex);
         }
