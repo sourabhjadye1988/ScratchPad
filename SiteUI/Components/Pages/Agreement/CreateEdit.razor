@@ -1,0 +1,99 @@
+@page "/Agreement/CreateEdit/{AgreementId?}"
+@using Models
+@inject HttpClient httpClient
+@inject NavigationManager NavigationManager
+<PageTitle>Agreement Create/Edit</PageTitle>
+<h1>Agreement Create/Edit</h1>
+<div class="panel panel-default">
+    <div class="panel-heading">Agreement Information</div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="mb-2 col-md-4">
+                <select class="form-select" @bind="agreement.AssetId" @bind:event="onchange">
+                    <option value="">Select Asset</option>
+                    @foreach(Asset asset in assets){
+                        <option value="@asset.Id">@asset.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-2 col-md-4">
+                <input type="date" class="form-control" placeholder="Start Date" @bind="agreement.StartDate" />
+            </div>
+            <div class="mb-2 col-md-4">
+                <input type="date" class="form-control" placeholder="End Date" @bind="agreement.EndDate" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="mb-2 col-md-12">
+                <input type="textarea" class="form-control" placeholder="Description" @bind="agreement.Description" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="mb-2 col-md-4">
+                <input type="number" class="form-control" placeholder="Deposit Amount" @bind="agreement.DepositAmount" />
+            </div>
+            <div class="mb-2 col-md-4">
+                <input type="number" class="form-control" placeholder="Rent Amount" @bind="agreement.RentAmount" />
+            </div>
+            <div class="mb-2 col-md-4">
+                <input type="number" class="form-control" placeholder="Commission Amount" @bind="agreement.CommissionAmount" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="mb-2 col-md-12">
+                <select class="form-select" multiple>
+                    @foreach(Party party in parties){
+                        <option value="@party">@party.FullName - ( @party.Type )</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="mb-2 col-md-12">
+                <button class="btn btn-primary" @onclick="SaveAgreement">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public string? agreementId { get; set; }
+    private Agreement agreement = new Agreement();
+    private IEnumerable<Asset> assets { get; set; } = Enumerable.Empty<Asset>();
+    private IEnumerable<Party> parties { get; set; } = Enumerable.Empty<Party>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Load asset data if needed, e.g., for editing
+        try{
+            var id = NavigationManager.ToBaseRelativePath(NavigationManager.Uri).Split('/').LastOrDefault();
+            if (int.TryParse(id, out int agreementId) && agreementId > 0)
+            {
+                agreement = await httpClient.GetFromJsonAsync<Agreement>($"api/agreement/{agreementId}");
+            }
+            assets = await httpClient.GetFromJsonAsync<IEnumerable<Asset>>("api/asset");
+            parties = await httpClient.GetFromJsonAsync<IEnumerable<Party>>("api/party");   
+        }catch(Exception ex)
+        {
+            Console.WriteLine(ex);
+        }
+    }
+    private async Task ondatechange()
+    {
+
+    }
+
+    private async Task SaveAgreement()
+    {
+        if (agreement.Id == 0)
+        {
+            await httpClient.PostAsJsonAsync("api/agreement", agreement);
+        }
+        else
+        {
+            await httpClient.PutAsJsonAsync($"api/agreement/{agreement.Id}", agreement);
+        }
+        NavigationManager.NavigateTo("/Agreement/Agreements");
+    }
+}

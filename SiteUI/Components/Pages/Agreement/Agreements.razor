@@ -1,0 +1,56 @@
+@page "/Agreement/Agreements"
+@using Models
+@inject HttpClient httpClient
+@inject NavigationManager NavigationManager
+<PageTitle>Assets</PageTitle>
+
+<h1>Asset List</h1>
+
+@if (agreements == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="container">
+    <table class="table table-responsive table-striped">
+        <thead>
+            <tr>
+                <th>Asset Name(<span style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(0)">New</span>)</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var agreemnt in agreements)
+            {
+                <tr class="table-row">
+                    <td style="cursor: pointer; text-decoration: underline;" @onclick="() => OnCreateOrEdit(agreemnt.Id)">@agreemnt.Asset.Name</td>
+                    <td>@agreemnt.StartDate</td>
+                    <td>@agreemnt.EndDate</td>
+                    <td>@agreemnt.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p>Total Assets: @agreements.Length</p> 
+    </div>
+}
+@code {
+    private Agreement[]? agreements;
+
+    private void OnCreateOrEdit(int id)=>NavigationManager.NavigateTo($"Agreement/CreateEdit/{id}");
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            agreements = await httpClient.GetFromJsonAsync<Agreement[]>("api/Agreement");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error fetching assets: {ex.Message}");
+            agreements = Array.Empty<Agreement>();
+        }
+    }
+}
