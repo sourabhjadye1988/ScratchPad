@@ -16,7 +16,7 @@ namespace SiteApi
             PartyDataProcessor = partyDataProcessor;
         }
 
-        [HttpGet]
+        [HttpGet("All")]
         public async Task<IEnumerable<Party>> Get()
         {
             return await PartyDataProcessor.GetAllParties();

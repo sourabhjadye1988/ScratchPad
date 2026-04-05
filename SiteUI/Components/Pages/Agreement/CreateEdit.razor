@@ -11,8 +11,12 @@
             <div class="mb-2 col-md-4">
                 <select class="form-select" @bind="agreement.AssetId" @bind:event="onchange">
                     <option value="">Select Asset</option>
-                    @foreach(Asset asset in assets){
-                        <option value="@asset.Id">@asset.Name</option>
+                    @if (assets != null)
+                    {
+                        @foreach (var asset in assets)
+                        {
+                            <option value="@asset.Id">@asset.Name</option>
+                        }
                     }
                 </select>
             </div>
@@ -30,22 +34,33 @@
         </div>
         <div class="row">
             <div class="mb-2 col-md-4">
+                <span>Deposit Amount</span>
                 <input type="number" class="form-control" placeholder="Deposit Amount" @bind="agreement.DepositAmount" />
             </div>
             <div class="mb-2 col-md-4">
+                <span>Rent Amount</span>
                 <input type="number" class="form-control" placeholder="Rent Amount" @bind="agreement.RentAmount" />
             </div>
             <div class="mb-2 col-md-4">
+                <span>Commission Amount</span>
                 <input type="number" class="form-control" placeholder="Commission Amount" @bind="agreement.CommissionAmount" />
             </div>
         </div>
         <div class="row">
-            <div class="mb-2 col-md-12">
-                <select class="form-select" multiple>
-                    @foreach(Party party in parties){
-                        <option value="@party">@party.FullName - ( @party.Type )</option>
+            <div class="mb-2 col-md-6">
+                <select class="form-select" @bind="selectedPartyId">
+                    <option value="">Select Party</option>
+                    @if (parties != null)
+                    {
+                        @foreach (var party in parties)
+                        {
+                            <option value="@party.Id">@party.FullName ( @party.PartyType?.Label )</option>
+                        }
                     }
                 </select>
+            </div>
+            <div class="mb-2 col-md-6">
+                <button class="btn btn-secondary" @onclick="AddParty">Add</button>
             </div>
         </div>
         <div class="row">
@@ -60,8 +75,10 @@
     [Parameter]
     public string? agreementId { get; set; }
     private Agreement agreement = new Agreement();
-    private IEnumerable<Asset> assets { get; set; } = Enumerable.Empty<Asset>();
-    private IEnumerable<Party> parties { get; set; } = Enumerable.Empty<Party>();
+    private Asset[]? assets;
+    private Party[]? parties;
+    private int selectedAssetId;
+    private int selectedPartyId;
 
     protected override async Task OnInitializedAsync()
     {
@@ -72,11 +89,21 @@
             {
                 agreement = await httpClient.GetFromJsonAsync<Agreement>($"api/agreement/{agreementId}");
             }
-            assets = await httpClient.GetFromJsonAsync<IEnumerable<Asset>>("api/asset");
-            parties = await httpClient.GetFromJsonAsync<IEnumerable<Party>>("api/party");   
+            assets = await httpClient.GetFromJsonAsync<Asset[]>("api/asset/all");
+            parties = await httpClient.GetFromJsonAsync<Party[]>("api/Party/all");;   
         }catch(Exception ex)
         {
-            Console.WriteLine(ex);
+             Console.Error.WriteLine($"Error fetching assets: {ex.Message}");
+             agreement = new Agreement();
+             assets = Array.Empty<Asset>();
+             parties = Array.Empty<Party>();
+        }
+    }
+    private void AddParty()
+    {
+        if (agreement.PartyIds != null)
+        {
+            agreement.PartyIds = agreement.PartyIds.Append(0).ToArray();
         }
     }
     private async Task ondatechange()

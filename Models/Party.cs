@@ -32,5 +32,6 @@ namespace Models
         public string? DriverLicenseNumber { get; set; }
         #endregion
         public int? Type { get; set; }
+        public LookupItem? PartyType { get; set; }
     }
 }

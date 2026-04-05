@@ -67,14 +67,19 @@
 
     private async Task SaveAsset()
     {
-        if (asset.Id == 0)
+        try{
+            if (asset.Id == 0)
+            {
+                await httpClient.PostAsJsonAsync("api/asset", asset);
+            }
+            else
+            {
+                await httpClient.PutAsJsonAsync($"api/asset/{asset.Id}", asset);
+            }
+            NavigationManager.NavigateTo("/Asset/Assets");
+        }catch(Exception ex)
         {
-            await httpClient.PostAsJsonAsync("api/asset", asset);
+            Console.WriteLine(ex);
         }
-        else
-        {
-            await httpClient.PutAsJsonAsync($"api/asset/{asset.Id}", asset);
-        }
-        NavigationManager.NavigateTo("/Asset/Assets");
     }
 }

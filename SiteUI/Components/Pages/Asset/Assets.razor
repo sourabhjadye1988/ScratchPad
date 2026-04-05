@@ -46,7 +46,7 @@ else
     {
         try
         {
-            assets = await httpClient.GetFromJsonAsync<Asset[]>("api/Asset");
+            assets = await httpClient.GetFromJsonAsync<Asset[]>("api/Asset/all");
         }
         catch (Exception ex)
         {

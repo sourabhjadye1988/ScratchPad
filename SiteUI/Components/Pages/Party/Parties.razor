@@ -49,7 +49,7 @@ else
     {
         try
         {
-            parties = await httpClient.GetFromJsonAsync<Party[]>("api/Party");
+            parties = await httpClient.GetFromJsonAsync<Party[]>("api/Party/all");
         }
         catch (Exception ex)
         {

@@ -16,13 +16,13 @@ namespace SiteApi
         }
 
         // Define your endpoints here
-        [HttpGet]
-        public async Task<IEnumerable<Asset>> GetAllAssets()
+        [HttpGet("All")]
+        public async Task<IEnumerable<Asset>> Get()
         {
             return await _assetService.GetAllAssets();
         }
         [HttpGet("{id}")]
-        public async Task<ActionResult> GetAssetById(int id)
+        public async Task<ActionResult<Asset>> Get(int id)
         {
             if(id == 0)
             {
