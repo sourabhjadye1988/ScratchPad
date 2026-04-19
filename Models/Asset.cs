@@ -10,5 +10,6 @@ namespace Models
         public decimal? Valuation { get; set; }
         public DateTime? AcquisitionDate { get; set; }
         public string? Description { get; set; }
+        public int? AgreementId { get; set; }
     }
 }

@@ -8,6 +8,6 @@ namespace Utility {
         Task<IEnumerable<T>> GetSingleTableAsync<T>(string procedureName, object parameters = null);
         Task<T> GetSingleAsync<T>(string procedureName, object parameters = null);
         Task<bool> ExecuteAsync(string procedureName, object parameters = null);
-        Task<IEnumerable<object>> GetMultipleTableAsync(string procedureName, object parameters = null, params Type[] types);
+        Task<IDictionary<Type, IEnumerable<object>>> GetMultipleTableAsync(string procedureName, object parameters = null, params Type[] types);
     }
 }

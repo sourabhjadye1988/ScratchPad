@@ -15,7 +15,14 @@ namespace DataProcessor
         }
         public async Task<IEnumerable<Agreement>> GetAllAgreements()
         {
-            return await _sqlHelper.GetSingleTableAsync<Agreement>("Agreement.GetAll");
+            var result = await _sqlHelper.GetMultipleTableAsync("Agreement.GetAll", null, typeof(Agreement), typeof(Asset), typeof(Party));
+            var agreements = result[typeof(Agreement)].Cast<Agreement>().ToList();
+            agreements.ForEach(agreement =>
+            {
+                agreement.Parties = result[typeof(Party)].Cast<Party>().Where(p => p.AgreementId == agreement.Id).ToList();
+                agreement.Asset = result[typeof(Asset)].Cast<Asset>().FirstOrDefault(a => a.AgreementId == agreement.Id);
+            });
+            return agreements;
         }
 
         public async Task<Agreement> GetAgreementById(int id)

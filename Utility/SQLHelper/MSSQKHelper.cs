@@ -35,14 +35,14 @@ namespace Utility
             var affectedRows = await _dbConnection.ExecuteAsync(procedureName, parameters, commandType: CommandType.StoredProcedure);
             return affectedRows > 0;
         }
-        public async Task<IEnumerable<object>> GetMultipleTableAsync(string procedureName, object parameters = null, params Type[] types)
+        public async Task<IDictionary<Type, IEnumerable<object>>> GetMultipleTableAsync(string procedureName, object parameters = null, params Type[] types)
         {
             using (var multi = await _dbConnection.QueryMultipleAsync(procedureName, parameters, commandType: CommandType.StoredProcedure))
             {
-                var result = new List<object>();
+                var result = new Dictionary<Type, IEnumerable<object>>();
                 foreach (var type in types)
                 {
-                    result.Add(await multi.ReadAsync(type));
+                    result.Add(type, await multi.ReadAsync(type));
                 }
                 return result;
             }

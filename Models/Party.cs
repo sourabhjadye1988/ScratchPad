@@ -31,7 +31,8 @@ namespace Models
         public string? PermanentAccountNumber { get; set; }
         public string? DriverLicenseNumber { get; set; }
         #endregion
-        public int? Type { get; set; }
-        public LookupItem? PartyType { get; set; }
+        public int? PartyTypeId { get; set; }
+        public string? PartyTypeLabel { get; set; }
+        public int? AgreementId { get; set; }
     }
 }

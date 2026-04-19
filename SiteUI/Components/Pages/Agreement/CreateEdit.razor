@@ -47,6 +47,32 @@
             </div>
         </div>
         <div class="row">
+            <div class="mb-2 col-md-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (agreement.Parties != null)
+                        {
+                            @foreach (var party in agreement.Parties)
+                            {
+                                <tr>
+                                    <td>@party.FullName</td>
+                                    <td>@party.PartyTypeLabel</td>
+                                    <td><button class="btn btn-danger" @onclick="() => RemoveParty(party)">Remove</button></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
             <div class="mb-2 col-md-6">
                 <select class="form-select" @bind="selectedPartyId">
                     <option value="">Select Party</option>
@@ -54,7 +80,7 @@
                     {
                         @foreach (var party in parties)
                         {
-                            <option value="@party.Id">@party.FullName ( @party.PartyType?.Label )</option>
+                            <option value="@party.Id">@party.FullName ( @party.PartyTypeLabel )</option>
                         }
                     }
                 </select>
@@ -101,10 +127,11 @@
     }
     private void AddParty()
     {
-        if (agreement.PartyIds != null)
-        {
-            agreement.PartyIds = agreement.PartyIds.Append(0).ToArray();
-        }
+        agreement.Parties = agreement.Parties.Append(parties?.FirstOrDefault(p => p.Id == selectedPartyId)).ToArray();
+    }
+    private void RemoveParty(Party party)
+    {
+        agreement.Parties = agreement.Parties.Where(p => p.Id != party.Id).ToArray();
     }
     private async Task ondatechange()
     {

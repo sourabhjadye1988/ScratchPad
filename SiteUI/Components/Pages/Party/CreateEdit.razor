@@ -71,7 +71,7 @@
     <div class="row">
         <div class="mb-2 col-md-2">
             <label>Party Type</label>
-            <select class="form-select" @bind="party.Type" @bind:event="onchange">
+            <select class="form-select" @bind="party.PartyTypeId" @bind:event="onchange">
                 <option value="">Select Party Type</option>
                 @if(partyTypes != null && partyTypes.Any())
                 {
